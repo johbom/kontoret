@@ -1,0 +1,32 @@
+Kontoret — licenser / licenses
+
+1. Koden och bilderna / The code and the pictures
+   Allt utom typsnittet i fonts/ — sidorna, skripten, ikonerna och bilderna.
+   Everything except the typeface in fonts/ — the pages, scripts, icons and pictures.
+
+   Copyright © 2026 AnyCom AB
+
+   Licens: Creative Commons Erkännande 4.0 Internationell (CC BY 4.0)
+   License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   https://creativecommons.org/licenses/by/4.0/
+   Fullständig licenstext / legal code:
+   https://creativecommons.org/licenses/by/4.0/legalcode
+
+   Du får dela och bearbeta, även kommersiellt, om du anger upphovet
+   (AnyCom AB), länkar till licensen och anger om du har ändrat.
+   You may share and adapt, also commercially, if you credit AnyCom AB,
+   link to the license and indicate if changes were made.
+
+
+2. Typsnittet / The typeface
+   fonts/ (Atkinson Hyperlegible Next)
+   Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+   Ursprungligen / originally: Braille Institute of America.
+   Licens / License: SIL Open Font License 1.1
+   Licenstext / license text: fonts/OFL-next.txt
+   https://openfontlicense.org
+
+   Typsnittet ligger i appen i stället för att hämtas från Google Fonts,
+   så att ingen besökares IP-adress skickas till någon annan.
+   The typeface is served by the app instead of Google Fonts, so no
+   visitor's IP address is sent to a third party.

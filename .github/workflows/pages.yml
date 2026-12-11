@@ -1,0 +1,49 @@
+# Publishes Kontoret to GitHub Pages on every push to main, after the tests pass.
+# One-time setup on GitHub: Settings -> Pages -> Source: GitHub Actions.
+name: Publicera Kontoret
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/kontoret.js
+
+  deploy:
+    needs: kontroll
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      # only the app is published: not the tests, the workflow or the README
+      - run: |
+          mkdir _site
+          cp -R index.html skriv.html bildspel.html almanacka.html gravyr.html kalkylator.html installningar.html \
+                manifest.webmanifest sw.js css js fonts icons LICENSE _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
